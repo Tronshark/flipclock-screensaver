@@ -73,10 +73,12 @@ The screen saver uses the saved layout/settings. To set/check it:
 
 Or run the installer (below), which installs and selects it automatically.
 
-## Install
+## Download / Install
 
-Build the APK (needs Android SDK + JDK; no Gradle), then install and select it
-as the screen saver:
+- **APK:** [`flipclock.apk`](flipclock.apk) (download and install on your device)
+
+Or build it yourself (needs Android SDK + JDK; no Gradle), then install and
+select it as the screen saver:
 
 ```bat
 cd flipclock

@@ -2,5 +2,5 @@ build/
 __pycache__/
 *.pyc
 debug.keystore
-flipclock.apk
+# flipclock.apk (published release artifact)
 *.apk.idsig
