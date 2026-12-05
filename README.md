@@ -5,6 +5,8 @@ A small, self-contained **Android flip clock** app with a screen saver
 (HH:MM), date, and battery/charging status, and lets you place and customize
 the objects.
 
+**Open source and ad-free.**
+
 **Works on Android 4.0+ (API 14+) phones and tablets.** (Screen saver/Dream
 mode requires Android 4.2+ / API 17+.)
 
