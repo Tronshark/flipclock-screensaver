@@ -7,6 +7,8 @@ the objects.
 
 **Open source and ad-free.**
 
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-tronshark-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=000000)](https://buymeacoffee.com/tronshark)
+
 **Works on Android 4.0+ (API 14+) phones and tablets.** (Screen saver/Dream
 mode requires Android 4.2+ / API 17+.)
 
