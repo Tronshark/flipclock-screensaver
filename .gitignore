@@ -1,0 +1,6 @@
+build/
+__pycache__/
+*.pyc
+debug.keystore
+flipclock.apk
+*.apk.idsig
