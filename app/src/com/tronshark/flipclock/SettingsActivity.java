@@ -233,12 +233,127 @@ public class SettingsActivity extends Activity {
     }
 
     private void addTitle(String text) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+
         TextView tv = new TextView(this);
         tv.setText(text);
         tv.setTextColor(0xFFF2F2F2);
         tv.setTextSize(24f);
         tv.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        root.addView(tv);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        row.addView(tv, tlp);
+
+        TextView info = new TextView(this);
+        info.setText("i");
+        info.setTextColor(0xFF7FC6FF);
+        info.setTextSize(18f);
+        info.setTypeface(Typeface.create("serif", Typeface.BOLD_ITALIC));
+        info.setGravity(Gravity.CENTER);
+        GradientDrawable id = new GradientDrawable();
+        id.setShape(GradientDrawable.OVAL);
+        id.setColor(0xFF1E2A36);
+        id.setStroke(dp(2), 0xFF7FC6FF);
+        info.setBackground(id);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(36), dp(36));
+        info.setLayoutParams(ilp);
+        info.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showAbout(); }
+        });
+        row.addView(info);
+
+        root.addView(row);
+    }
+
+    private void showAbout() {
+        LinearLayout lay = new LinearLayout(this);
+        lay.setOrientation(LinearLayout.VERTICAL);
+        int pad = dp(20);
+        lay.setPadding(pad, dp(16), pad, dp(8));
+        lay.setBackgroundColor(0xFF1C1C1E);
+
+        TextView title = new TextView(this);
+        title.setText("Flip Clock");
+        title.setTextColor(0xFFF2F2F2);
+        title.setTextSize(22f);
+        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        lay.addView(title);
+
+        TextView ver = new TextView(this);
+        ver.setText("Version " + getVersionName());
+        ver.setTextColor(0xFFBFC5CE);
+        ver.setTextSize(14f);
+        ver.setPadding(0, dp(6), 0, dp(10));
+        lay.addView(ver);
+
+        TextView author = new TextView(this);
+        author.setText("Author: Tronshark");
+        author.setTextColor(0xFFE2E5EA);
+        author.setTextSize(15f);
+        author.setPadding(0, 0, 0, dp(14));
+        lay.addView(author);
+
+        Button gh = makeActionButton("GitHub (source code)");
+        gh.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                openUrl("https://github.com/Tronshark/flipclock-screensaver");
+            }
+        });
+        lay.addView(gh);
+
+        Button coffee = new Button(this);
+        coffee.setText("☕  Buy me a coffee");
+        coffee.setAllCaps(false);
+        coffee.setTextColor(0xFF000000);
+        coffee.setTextSize(16f);
+        coffee.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        GradientDrawable cd = new GradientDrawable();
+        cd.setColor(0xFFFFDD00);
+        cd.setCornerRadius(dp(10));
+        cd.setStroke(dp(1), 0xFF000000);
+        coffee.setBackground(cd);
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        clp.topMargin = dp(10);
+        clp.bottomMargin = dp(8);
+        coffee.setLayoutParams(clp);
+        coffee.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                openUrl("https://buymeacoffee.com/tronshark");
+            }
+        });
+        lay.addView(coffee);
+
+        TextView note = new TextView(this);
+        note.setText("Open source and ad-free.");
+        note.setTextColor(0xFF8A8F98);
+        note.setTextSize(13f);
+        note.setGravity(Gravity.CENTER_HORIZONTAL);
+        note.setPadding(0, dp(10), 0, dp(6));
+        lay.addView(note);
+
+        new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog)
+                .setView(lay)
+                .setPositiveButton("Close", null)
+                .show();
+    }
+
+    private String getVersionName() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            return "1.0.0";
+        }
+    }
+
+    private void openUrl(String url) {
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url));
+            startActivity(i);
+        } catch (Exception e) {
+            android.widget.Toast.makeText(this, url, android.widget.Toast.LENGTH_LONG).show();
+        }
     }
 
     private void addSubtitle(String text) {
